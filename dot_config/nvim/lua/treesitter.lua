@@ -1,0 +1,27 @@
+-- TREESITTER
+-- see https://github.com/nvim-treesitter/nvim-treesitter/blob/main/SUPPORTED_LANGUAGES.md
+local treesitter = require('nvim-treesitter')
+
+local ensure_installed = {
+  'json',
+  'python',
+  'dockerfile',
+  'fish',
+}
+
+treesitter.install(ensure_installed)
+
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = {'*'},
+  group = require('utils').augroup('treesitter'),
+  callback = function(args)
+    local buf = args.buf
+    local ft = vim.bo[buf].filetype
+    local lang = vim.treesitter.language.get_lang(ft)
+    if not lang then return end
+    if vim.treesitter.language.add(lang) then
+      vim.treesitter.start(buf, lang)
+      vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    end
+  end
+})

@@ -1,0 +1,4 @@
+# Also serves as the lua_ls root marker for this config
+# (nvim-lspconfig's lua_ls looks for stylua.toml), so lazydev gets a real workspace.
+indent_type = "Spaces"
+indent_width = 2

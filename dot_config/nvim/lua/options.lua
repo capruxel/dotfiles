@@ -1,0 +1,71 @@
+-- OPTIONS
+-- enable ui2
+require('vim._core.ui2').enable({
+  enable = true,
+})
+
+-- appearance
+vim.o.winborder = 'rounded'
+vim.o.pumborder = 'rounded'
+vim.o.pumheight = 20
+
+vim.o.showmode = false
+
+vim.o.number = true
+vim.o.relativenumber = true
+vim.o.signcolumn = 'yes'
+vim.o.cursorline = true
+vim.o.laststatus = 3
+vim.o.cmdheight = 1
+
+vim.o.list = true
+vim.opt.listchars = {
+  nbsp = '¬',
+  tab = '>-',
+  trail = '·',
+  precedes = '«',
+  extends = '»'
+}
+
+-- behavior
+vim.o.scrolloff = 10
+
+vim.o.smartindent = true
+vim.o.shiftround = true
+vim.o.expandtab = true
+-- I prefer manage those by .editorconfig
+vim.o.shiftwidth = 2
+vim.o.tabstop = 2
+
+vim.o.ignorecase = true
+vim.o.smartcase = true
+vim.o.inccommand = 'split'
+
+-- managed by mini.completion, so I turn off the built-in one
+-- vim.o.autocompletedelay = 500 -- ms
+-- vim.o.autocomplete = true
+
+vim.opt.completeopt = {
+  'menuone',
+  'nosort',
+  'noselect',
+  'fuzzy',
+}
+
+vim.o.wrap = false
+vim.o.linebreak = true
+
+vim.o.splitright = true
+vim.o.splitbelow = true
+
+vim.o.swapfile = false
+vim.o.undofile = true
+vim.o.confirm = true
+
+vim.api.nvim_create_autocmd('TextYankPost', {
+  group = require('utils').augroup('highlight_yank'),
+  callback = function()
+    vim.hl.on_yank()
+  end,
+  desc = 'Highlight when yanking (copying) text',
+})
