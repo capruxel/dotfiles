@@ -27,6 +27,8 @@ vim.pack.add({
   { src = gh('nvim-mini/mini.extra') },
   { src = gh('nvim-mini/mini-git') }, -- module name is `mini.git`
   { src = gh('nvim-mini/mini.diff') },
+  { src = gh('nvim-mini/mini.ai') },
+  { src = gh('nvim-mini/mini.clue') },
 })
 
 -- order matters: ui (mini.icons) first, completion before lsp.lua
@@ -37,3 +39,4 @@ require('plugins.completion')
 require('plugins.git')
 require('plugins.oil')
 require('plugins.pick')
+require('plugins.clue')

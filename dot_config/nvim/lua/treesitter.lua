@@ -7,6 +7,9 @@ local ensure_installed = {
   'python',
   'dockerfile',
   'fish',
+  'toml',
+  'yaml',
+  'bash',
 }
 
 treesitter.install(ensure_installed)

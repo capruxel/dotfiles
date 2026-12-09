@@ -33,7 +33,7 @@ vim.o.scrolloff = 10
 vim.o.smartindent = true
 vim.o.shiftround = true
 vim.o.expandtab = true
--- I prefer manage those by .editorconfig
+-- defaults only; a project's .editorconfig (built-in support) overrides these
 vim.o.shiftwidth = 2
 vim.o.tabstop = 2
 
