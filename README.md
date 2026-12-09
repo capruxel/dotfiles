@@ -1,3 +1,35 @@
-# dotfile
+# Dotfiles
 
-still working on it...
+Personal dotfiles managed with [chezmoi](https://www.chezmoi.io/).
+
+> [!NOTE]
+> Work in progress - more configurations coming soon.
+
+## Tools
+
+- **[Neovim (0.12+)](https://neovim.io/)**: configuration located in `dot_config/nvim`
+
+## Usage
+
+```sh
+chezmoi init --apply capruxel
+```
+
+## Prerequisites
+
+### Required:
+
+- [chezmoi](https://www.chezmoi.io/) & `git`
+- [Neovim](https://neovim.io/) `>= 0.12`
+- `tree-sitter` CLI & a C compiler (for `nvim-treesitter` `main` branch)
+- Node.js / `npm` (for Mason-managed language servers)
+
+### Optional:
+
+- [ripgrep](https://github.com/BurntSushi/ripgrep) (for `mini.pick` search)
+- A [Nerd Font](https://www.nerdfonts.com) (configured with `Maple Mono NF CN` in Neovide)
+- [matugen](https://github.com/InioX/matugen) (generates `~/.cache/matugen/nvim-colors.json` for the colorscheme)
+
+## Acknowledgements
+
+- [Sin-cy/nvim-scratch](https://github.com/Sin-cy/nvim-scratch): for the Neovim configuration inspiration.
