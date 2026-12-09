@@ -14,6 +14,7 @@ vim.pack.add({
   { src = gh('nvim-treesitter/nvim-treesitter'), branch = 'main' },
   { src = gh('Senal-D-A-Gunaratna/matugen.nvim') },
   { src = gh('stevearc/oil.nvim') },
+  { src = gh('stevearc/conform.nvim') },
   -- mini
   { src = gh('nvim-mini/mini.icons') },
   { src = gh('nvim-mini/mini.statusline') },
@@ -40,3 +41,4 @@ require('plugins.git')
 require('plugins.oil')
 require('plugins.pick')
 require('plugins.clue')
+require('plugins.format')

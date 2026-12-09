@@ -6,12 +6,12 @@ vim.keymap.set('n', '<leader>cm', '<cmd>Mason<CR>', { desc = 'open Mason' })
 -- when missing (e.g. on a fresh machine after `chezmoi apply`).
 local mason_packages = {
   'fish-lsp',
-  'lua-language-server',
+  'lua-language-server', 'stylua',
   'ruff', 'ty',
   'json-lsp',
   'yaml-language-server',
   'taplo',
-  'bash-language-server', 'shellcheck', -- bashls runs shellcheck for diagnostics
+  'bash-language-server', 'shellcheck', 'shfmt', -- bashls runs shellcheck for diagnostics
   'dockerfile-language-server',
 }
 
