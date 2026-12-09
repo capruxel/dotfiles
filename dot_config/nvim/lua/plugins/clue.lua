@@ -35,6 +35,7 @@ miniclue.setup({
     -- <Leader> groups
     { mode = 'n', keys = '<Leader>f', desc = '+Find' },
     { mode = 'n', keys = '<Leader>c', desc = '+Code' },
+    { mode = 'n', keys = '<Leader>t', desc = '+Toggle'},
 
     miniclue.gen_clues.square_brackets(),
     miniclue.gen_clues.builtin_completion(),

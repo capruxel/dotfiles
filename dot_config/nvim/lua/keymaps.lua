@@ -10,3 +10,9 @@ vim.cmd.packadd('nohlsearch')
 
 vim.keymap.set('n', '<leader>r', '<cmd>restart<CR>', { desc = 'Restart config :restart' })
 vim.keymap.set('n', '<leader>cf', vim.lsp.buf.format, { desc = 'Format local buffer' })
+
+vim.keymap.set('n', '<leader>ts', function()
+  local enabled = not vim.wo[0][0].spell
+  vim.wo[0][0].spell = enabled
+  vim.notify('Turn spell check ' .. (enabled and 'ON' or 'OFF'))
+end, { desc = 'Toggle spell check' })

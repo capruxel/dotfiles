@@ -67,9 +67,11 @@ vim.api.nvim_create_autocmd('LspAttach', {
       client.server_capabilities.hoverProvider = false
     end
 
-    vim.keymap.set('n', 'gd', vim.lsp.buf.definition, {
-      buf = args.buf,
-      desc = 'Go to definition'
-    })
+    if client and client:supports_method('textDocument/definition') then
+        vim.keymap.set('n', 'gd', vim.lsp.buf.definition, {
+          buf = args.buf,
+          desc = 'Go to definition'
+        })
+    end
   end
 })

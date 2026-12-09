@@ -55,6 +55,17 @@ vim.opt.completeopt = {
 vim.o.wrap = false
 vim.o.linebreak = true
 
+vim.opt.spelllang = { 'en_us', 'cjk' }
+vim.o.spelloptions = 'camel'
+vim.api.nvim_create_autocmd('FileType', {
+  group = require('utils').augroup('spell'),
+  pattern = { 'markdown', 'text', 'gitcommit' },
+  callback = function()
+    vim.opt_local.spell = true
+  end,
+  desc = 'Enable spell checking for prose filetype',
+})
+
 vim.o.splitright = true
 vim.o.splitbelow = true
 
