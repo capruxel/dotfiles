@@ -6,5 +6,5 @@ require("mini.notify").setup({
     format = function(notif)
       return notif.msg
     end,
-  }
+  },
 })

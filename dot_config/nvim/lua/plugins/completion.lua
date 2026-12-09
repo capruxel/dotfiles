@@ -1,14 +1,14 @@
-local MiniSnippets = require('mini.snippets')
+local MiniSnippets = require("mini.snippets")
 MiniSnippets.setup({
   snippets = {
-    MiniSnippets.gen_loader.from_lang()
+    MiniSnippets.gen_loader.from_lang(),
   },
   mappings = {
-    expand = '<C-j>',
-    jump_next = '<Tab>',
-    jump_prev = '<S-Tab>',
-    stop = '<C-c>',
-  }
+    expand = "<C-j>",
+    jump_next = "<Tab>",
+    jump_prev = "<S-Tab>",
+    stop = "<C-c>",
+  },
 })
 MiniSnippets.start_lsp_server({ match = false })
 
@@ -34,4 +34,4 @@ MiniCompletion.setup({
 
 -- show mini.icons glyphs next to LSP kinds in the completion menu
 -- (needs mini.icons set up first, see plugins/ui.lua)
-require('mini.icons').tweak_lsp_kind()
+require("mini.icons").tweak_lsp_kind()

@@ -1,13 +1,13 @@
 return {
   settings = {
     json = {
-      schemas = require('schemastore').json.schemas(),
+      schemas = require("schemastore").json.schemas(),
       validate = {
-        enable = true
+        enable = true,
       },
       keepLines = {
-        enable = true
-      }
-    }
-  }
+        enable = true,
+      },
+    },
+  },
 }

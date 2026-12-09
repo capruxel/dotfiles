@@ -1,5 +1,5 @@
 require("oil").setup({
   columns = { "icon" },
-  watch_for_changes = true
+  watch_for_changes = true,
 })
-vim.keymap.set('n', '-', '<cmd>Oil<CR>', { desc = 'Open parent directory' })
+vim.keymap.set("n", "-", "<cmd>Oil<CR>", { desc = "Open parent directory" })

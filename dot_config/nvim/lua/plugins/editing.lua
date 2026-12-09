@@ -22,7 +22,7 @@ splitjoin.setup({
       splitjoin.gen_hook.pad_brackets({
         brackets = { "%b{}" },
         pad = " ",
-      })
-    }
-  }
+      }),
+    },
+  },
 })

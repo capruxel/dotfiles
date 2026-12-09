@@ -1,5 +1,5 @@
-require('lazydev').setup({
+require("lazydev").setup({
   library = {
-    { path = 'rex-types/types', words = { 'rex%.' } },
-  }
+    { path = "rex-types/types", words = { "rex%." } },
+  },
 })

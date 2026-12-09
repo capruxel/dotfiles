@@ -1,14 +1,14 @@
 -- NEOVIDE
 -- only work when use neovide
-vim.o.guifont = 'Maple Mono NF CN:h13'
+vim.o.guifont = "Maple Mono NF CN:h13"
 vim.opt.guicursor = {
-  'n-v-c:block-Cursor',
-  'i-ci-ve:ver25-iCursor',
-  'r-cr:hor20-rCursor',
-  'o:hor50-oCursor',
-  'sm:block-smCursor',
-  't:block-TermCursor',
-  'a:blinkwait200-blinkoff800-blinkon800'
+  "n-v-c:block-Cursor",
+  "i-ci-ve:ver25-iCursor",
+  "r-cr:hor20-rCursor",
+  "o:hor50-oCursor",
+  "sm:block-smCursor",
+  "t:block-TermCursor",
+  "a:blinkwait200-blinkoff800-blinkon800",
 }
 vim.g.neovide_opacity = 0.9
 vim.g.neovide_normal_opacity = 0.85
