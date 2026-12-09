@@ -1,8 +1,9 @@
 -- OPTIONS
 -- enable ui2
-require('vim._core.ui2').enable({
-  enable = true,
-})
+local ok, pkg = pcall(require, 'vim._core.ui2')
+if ok then
+  pkg.enable({ enable = true, })
+end
 
 -- appearance
 vim.o.winborder = 'rounded'

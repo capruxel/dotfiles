@@ -18,8 +18,10 @@ local mason_packages = {
 local registry = require('mason-registry')
 registry.refresh(function()
   for _, name in ipairs(mason_packages) do
-    local pkg = registry.get_package(name)
-    if not pkg:is_installed() and not pkg:is_installing() then
+    local ok, pkg = pcall(registry.get_package, name)
+    if not ok then
+      vim.notify('Mason: unknown package ' .. name, vim.log.levels.WARN)
+    elseif not pkg:is_installed() and not pkg:is_installing() then
       vim.notify('Mason: installing ' .. name)
       pkg:install({}, function(success, err)
         vim.schedule(function()
