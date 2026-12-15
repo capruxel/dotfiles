@@ -58,6 +58,20 @@ vim.o.linebreak = true
 
 vim.opt.spelllang = { "en_us", "cjk" }
 vim.o.spelloptions = "camel"
+local spell_dir = vim.fn.stdpath("config") .. "/spell"
+local spellfiles = {
+  spell_dir .. "/personal.utf-8.add",
+  spell_dir .. "/technical.utf-8.add",
+}
+for _, file in ipairs(spellfiles) do
+  if vim.fn.getftime(file) > vim.fn.getftime(file .. ".spl") then
+    vim.cmd.mkspell({
+      args = { file },
+      bang = true,
+    })
+  end
+end
+vim.opt.spellfile = spellfiles
 vim.api.nvim_create_autocmd("FileType", {
   group = require("utils").augroup("spell"),
   pattern = { "markdown", "text", "gitcommit" },
