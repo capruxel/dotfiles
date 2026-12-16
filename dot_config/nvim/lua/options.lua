@@ -91,7 +91,7 @@ vim.o.confirm = true
 vim.api.nvim_create_autocmd("TextYankPost", {
   group = require("utils").augroup("highlight_yank"),
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op()
   end,
   desc = "Highlight when yanking (copying) text",
 })
