@@ -1,0 +1,77 @@
+# .editorconfig
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+# Markdown
+[*.md]
+trim_trailing_whitespace = false
+indent_size = 2
+
+[*.typ]
+indent_size = 2
+
+# JSON / YAML / TOML
+[*.{json,jsonc,yml,yaml,toml}]
+indent_size = 2
+
+# Web Frontend
+[*.{js,jsx,ts,tsx,html,css,scss,vue}]
+indent_size = 2
+
+# Python
+# PEP8: 4 spaces
+[*.py]
+indent_size = 4
+
+# Lua
+[*.lua]
+indent_size = 2
+
+# Shell
+[*.{sh,bash,zsh}]
+indent_size = 2
+
+# Go
+# 官方 gofmt 使用 tab
+[*.go]
+indent_style = tab
+indent_size = 4
+
+# Rust
+# rustfmt: 4 spaces
+[*.rs]
+indent_size = 4
+
+# Java / Kotlin / C#
+[*.{java,kt,kts,cs}]
+indent_size = 4
+
+# C / C++
+# LLVM / Google style
+[*.{c,cc,cpp,cxx,h,hpp,hxx}]
+indent_size = 4
+
+# XML
+# Android / XML 慣例偏 2 spaces
+[*.{xml,xaml,svg}]
+indent_size = 2
+
+# Makefile
+[Makefile]
+indent_style = tab
+
+# Dockerfile
+[Dockerfile]
+indent_size = 4
+
+# LaTeX
+[*.tex]
+trim_trailing_whitespace = false
+indent_size = 2
