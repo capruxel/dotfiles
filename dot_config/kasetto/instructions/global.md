@@ -15,3 +15,12 @@
 ## Style
 
 zh-TW。精簡、直接；review 先講發現與證據；標出未驗證的部分。
+
+## Text Style
+
+適用於所有寫出的文字：回覆、code、文件、commit message、PR。
+
+- 標點看前後文：前後是中文才用全形（`，。：；？！（）「」……——`），英文、code、指令、路徑一律半形 ASCII。
+- 英文語境不用 em dash、en dash、彎引號、`…`、`→`，改用 `-`、`"` `'`、`...`、`->`；不用 non-breaking space。
+- 清單項目結尾不加句號或分號，英文項目首字大寫（code identifier 保持原樣）。
+- 標題上下各一空行（檔案開頭的標題上方除外），英文標題用 Title Case。
