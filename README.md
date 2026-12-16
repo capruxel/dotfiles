@@ -20,7 +20,7 @@ chezmoi init --apply capruxel
 ### Required:
 
 - [chezmoi](https://www.chezmoi.io/) & `git`
-- [Neovim](https://neovim.io/) `>= 0.12`
+- [Neovim](https://neovim.io/) `>= 0.13`
 - `tree-sitter` CLI & a C compiler (for `nvim-treesitter` `main` branch)
 - Node.js / `npm` (for Mason-managed language servers)
 
