@@ -1,0 +1,33 @@
+agent:
+  - claude-code
+  - codex
+  - pi
+  - antigravity
+
+skills:
+  - source: https://github.com/mattpocock/skills
+    skills:
+      - name: diagnosing-bugs
+        path: skills/engineering
+      - name: writing-shape
+        path: skills/in-progress
+      - name: grilling
+        path: skills/productivity
+      - name: teach
+        path: skills/productivity
+
+  - source: https://github.com/anthropics/skills
+    skills:
+      - doc-coauthoring
+
+  - source: https://github.com/j178/prek
+    skills:
+      - prek
+
+instructions:
+  - source: /Users/harryc/.config/kasetto
+    instructions: [global]
+
+mcps:
+  - source: /Users/harryc/.config/kasetto
+    mcps: [context7]

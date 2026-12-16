@@ -1,0 +1,11 @@
+#!/bin/sh
+# kasetto config hash: {{ output "sh" "-c" `cd "$1" && find . -type f ! -name '*.lock' ! -name .DS_Store | LC_ALL=C sort | while read -r f; do printf '%s ' "$f"; cksum < "$f"; done | cksum` "sh" (joinPath .chezmoi.sourceDir "dot_config/kasetto") | trim }}
+set -eu
+
+if ! command -v kasetto >/dev/null 2>&1; then
+  echo "kasetto not found, skipping sync" >&2
+  exit 0
+fi
+
+echo "run kasetto sync"
+kasetto sync --global --update-local --config "$HOME/.config/kasetto/kasetto.yaml"
