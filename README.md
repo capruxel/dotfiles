@@ -8,6 +8,7 @@ Personal dotfiles managed with [chezmoi](https://www.chezmoi.io/).
 ## Tools
 
 - **[Neovim (0.12+)](https://neovim.io/)**: configuration located in `dot_config/nvim`
+- [editorconfig](https://editorconfig.org/): shared formatting rules, located in `dot_editorcinfig`
 
 ## Usage
 
