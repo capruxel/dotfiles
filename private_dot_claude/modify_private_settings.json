@@ -1,0 +1,15 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $s := dict -}}
+{{- if .chezmoi.stdin }}{{ $s = fromJson .chezmoi.stdin }}{{ end -}}
+{{- $s = $s | setValueAtPath "language" "zh-tw" -}}
+{{- $s = $s | setValueAtPath "editorMode" "vim" -}}
+{{- $s = $s | setValueAtPath "cleanupPeriodDays" 30 -}}
+{{- $s = $s | setValueAtPath "tui" "fullscreen" -}}
+{{- $s = $s | setValueAtPath "theme" "auto" -}}
+{{- $s = $s | setValueAtPath "prefersReducedMotion" false -}}
+{{- $s = $s | setValueAtPath "promptSuggestionEnabled" false -}}
+{{- $s = $s | setValueAtPath "autoContinueAtUsageLimit" false -}}
+{{- $s = $s | setValueAtPath "feedbackDrafts" "notify" -}}
+{{- $s = $s | setValueAtPath "agentPushNotifEnabled" true -}}
+{{- $s = $s | setValueAtPath "preferredNotifChannel" "ghostty" -}}
+{{ $s | toPrettyJson }}
