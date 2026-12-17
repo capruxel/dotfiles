@@ -2,6 +2,7 @@
 **/.DS_Store
 README.md
 **/README.md
+prek.toml
 
 # local-only files, never synced (foo.local, foo.local.fish, ...)
 # "?*" keeps the ~/.local directory itself from matching

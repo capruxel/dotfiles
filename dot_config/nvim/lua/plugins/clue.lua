@@ -48,5 +48,5 @@ miniclue.setup({
 
   window = {
     delay = 300,
-  }
+  },
 })

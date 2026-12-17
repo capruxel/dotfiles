@@ -1,0 +1,36 @@
+# prek hooks for this chezmoi source repo
+# Templates (*.tmpl) and chezmoi modify_ scripts are not plain files, so
+# parsers and formatters skip them.
+
+[[repos]]
+repo = "builtin"
+hooks = [
+  # Hygiene (matches .editorconfig)
+  { id = "trailing-whitespace", exclude = "\\.md$" },
+  { id = "end-of-file-fixer" },
+  { id = "mixed-line-ending", args = ["--fix=lf"] },
+  { id = "check-merge-conflict" },
+  { id = "check-case-conflict" },
+  { id = "check-added-large-files" },
+
+  # Dotfiles must never leak secrets
+  { id = "detect-private-key" },
+
+  # Syntax
+  { id = "check-json", exclude = "(\\.tmpl$|(^|/)modify_)" },
+  { id = "check-yaml", exclude = "\\.tmpl$" },
+  { id = "check-toml", exclude = "\\.tmpl$" },
+]
+
+[[repos]]
+repo = "https://github.com/JohnnyMorganz/StyLua"
+rev = "v2.7.0"
+hooks = [
+  { id = "stylua-github", args = ["--check"] },
+]
+
+[[repos]]
+repo = "local"
+hooks = [
+  { id = "fish-indent", name = "fish_indent", entry = "fish_indent --check", language = "system", files = "\\.fish$" },
+]

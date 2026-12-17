@@ -8,31 +8,31 @@ abbr -a rm 'rm -v'
 abbr -a md 'mkdir -p'
 
 # Git
-abbr -a g 'git'
-abbr -a gi 'git'
-abbr -a gti 'git'
+abbr -a g git
+abbr -a gi git
+abbr -a gti git
 
-abbr -a -c git a 'add'
+abbr -a -c git a add
 abbr -a -c git aa 'add --all'
-abbr -a -c git ci 'commit'
+abbr -a -c git ci commit
 abbr -a -c git cim 'commit -m'
-abbr -a -c git co 'checkout'
-abbr -a -c git br 'branch'
-abbr -a -c git st 'status'
+abbr -a -c git co checkout
+abbr -a -c git br branch
+abbr -a -c git st status
 abbr -a -c git s 'status -s'
-abbr -a -c git sw 'switch'
-abbr -a -c git df 'diff'
+abbr -a -c git sw switch
+abbr -a -c git df diff
 abbr -a -c git dfs 'diff --staged'
 abbr -a -c git lg 'log --oneline --graph'
 abbr -a -c git la 'log --oneline --graph --all'
-abbr -a -c git cl 'clone'
-abbr -a -c git wt 'worktree'
+abbr -a -c git cl clone
+abbr -a -c git wt worktree
 
 # uv
 abbr -a uvr 'uv run'
 abbr -a uva 'uv add'
 
-abbr -a cz 'chezmoi'
+abbr -a cz chezmoi
 
 abbr -a frefreshcomp "$__fish_config_dir/scripts/refresh-completions.fish"
 
