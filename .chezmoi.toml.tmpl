@@ -1,0 +1,4 @@
+{{- $personal := promptBoolOnce . "personal" "Is this your personal machine" -}}
+
+[data]
+    personal = {{ $personal }}

@@ -1,0 +1,63 @@
+# XDG Base Directory
+set -gx XDG_CONFIG_HOME "$HOME/.config"
+set -gx XDG_DATA_HOME "$HOME/.local/share"
+set -gx XDG_CACHE_HOME "$HOME/.cache"
+set -gx XDG_STATE_HOME "$HOME/.local/state"
+
+# General
+set -gx PAGER less
+set -gx LESS -FRXi
+
+set -q LANG; or set -gx LANG en_US.UTF-8
+
+# Tool Locations
+set -gx CARGO_HOME "$XDG_DATA_HOME/cargo"
+set -gx RUSTUP_HOME "$XDG_DATA_HOME/rustup"
+set -gx GOPATH "$XDG_DATA_HOME/go"
+set -gx BUN_INSTALL "$XDG_DATA_HOME/bun"
+set -gx BUN_INSTALL_CACHE_DIR "$XDG_CACHE_HOME/bun/install/cache"
+set -gx FVM_CACHE_PATH "$XDG_DATA_HOME/fvm"
+
+{{- if eq .chezmoi.os "darwin" }}
+
+# macOS Settings
+set -gx SHELL_SESSIONS_DISABLE 1
+
+# rbw SSH agent (macOS only: on remote Linux, keep the forwarded agent)
+if command -q rbw
+    set -l tmpdir (string trim --right --chars=/ "$TMPDIR")
+    set -gx SSH_AUTH_SOCK "$tmpdir/rbw-"(id -u)"/ssh-agent-socket"
+
+    # For GUI applications
+    status is-login; and launchctl setenv SSH_AUTH_SOCK "$SSH_AUTH_SOCK" >/dev/null 2>&1
+end
+
+# Homebrew
+test -x /opt/homebrew/bin/brew; and /opt/homebrew/bin/brew shellenv fish | source
+{{- end }}
+
+# PATH
+fish_add_path -gm \
+    "$HOME/.local/bin" \
+    "$HOME/bin" \
+    "$CARGO_HOME/bin" \
+    "$BUN_INSTALL/bin" \
+{{- if eq .chezmoi.os "darwin" }}
+    "$GOPATH/bin" \
+    "/Library/TeX/texbin" \
+    "/Applications/Obsidian.app/Contents/MacOS" \
+    "$HOME/.orbstack/bin"
+{{- else }}
+    "$GOPATH/bin"
+{{- end }}
+
+# Editor (after PATH, fall back when nvim is missing)
+if command -q nvim
+    set -gx EDITOR nvim
+    set -gx MANPAGER 'nvim +Man!'
+else if command -q vim
+    set -gx EDITOR vim
+else
+    set -gx EDITOR vi
+end
+set -gx VISUAL "$EDITOR"

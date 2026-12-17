@@ -1,2 +1,25 @@
 .DS_Store
+**/.DS_Store
 README.md
+**/README.md
+
+# local-only files, never synced (foo.local, foo.local.fish, ...)
+# "?*" keeps the ~/.local directory itself from matching
+**/?*.local
+**/?*.local.*
+
+# fish: runtime state and fisher-managed files
+.config/fish/fish_variables
+.config/fish/functions/_autopair_*.fish
+.config/fish/conf.d/autopair.fish
+.config/fish/completions
+
+# fish: experimental, local-only
+.config/fish/functions/matugen.fish
+
+{{ if not (and (hasKey . "personal") .personal) }}
+# fish: personal tools, only on machines with personal = true
+.config/fish/functions/keka.fish
+.config/fish/functions/lvim.fish
+.config/fish/functions/vocab.fish
+{{ end }}
