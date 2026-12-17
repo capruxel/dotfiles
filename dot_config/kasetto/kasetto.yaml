@@ -25,9 +25,9 @@ skills:
       - prek
 
 instructions:
-  - source: /Users/harryc/.config/kasetto
+  - source: .
     instructions: [global]
 
 mcps:
-  - source: /Users/harryc/.config/kasetto
+  - source: .
     mcps: [context7]
