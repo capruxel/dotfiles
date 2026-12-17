@@ -59,7 +59,7 @@ vim.o.linebreak = true
 vim.opt.spelllang = { "en_us", "cjk" }
 vim.o.spelloptions = "camel"
 local spell_dir = vim.fn.stdpath("config") .. "/spell"
-vim.fn.mkdir(spell_dir, 'p')
+vim.fn.mkdir(spell_dir, "p")
 local spellfiles = {
   spell_dir .. "/personal.utf-8.add",
   spell_dir .. "/technical.utf-8.add",

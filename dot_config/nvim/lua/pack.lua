@@ -15,6 +15,7 @@ vim.pack.add({
   { src = gh("b0o/schemastore.nvim") },
   { src = gh("nvim-treesitter/nvim-treesitter"), branch = "main" },
   { src = gh("Senal-D-A-Gunaratna/matugen.nvim") },
+  { src = gh("ellisonleao/gruvbox.nvim") }, -- fallback when no matugen palette
   { src = gh("stevearc/oil.nvim") },
   { src = gh("stevearc/conform.nvim") },
   -- mini
