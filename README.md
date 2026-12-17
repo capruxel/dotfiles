@@ -7,7 +7,7 @@ Personal dotfiles managed with [chezmoi](https://www.chezmoi.io/).
 
 ## Tools
 
-- **[Neovim (0.12+)](https://neovim.io/)**: configuration located in `dot_config/nvim`
+- **[Neovim (0.13+)](https://neovim.io/)**: configuration located in `dot_config/nvim`
 - [editorconfig](https://editorconfig.org/): shared formatting rules, located in `dot_editorcinfig`
 - [kasetto](https://github.com/pivoshenko/kasetto): AI agent skills, MCP servers and instructions, located in `dot_config/kasetto`. `chezmoi apply` runs `kasetto sync` when the configuration changes
 
