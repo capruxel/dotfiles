@@ -10,7 +10,11 @@ local ensure_installed = {
   "toml",
   "yaml",
   "bash",
+  "gotmpl",
 }
+
+-- chezmoi templates (*.tmpl) are detected as filetype "template"
+vim.treesitter.language.register("gotmpl", "template")
 
 treesitter.install(ensure_installed)
 
