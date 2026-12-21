@@ -31,7 +31,7 @@ blocks:
         alias: Session
         style: plain
         foreground: green
-        template: " {{ .UserName }}{{ if .SSHSession }}@{{ .HostName }}{{ end }}"
+        template: " {{ .UserName }}{{ if .SSHSession }}<default>@</><yellow>{{ .HostName }}</>{{ end }}"
 
       - type: git
         alias: Git
