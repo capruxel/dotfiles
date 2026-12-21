@@ -9,6 +9,7 @@ Personal dotfiles managed with [chezmoi](https://www.chezmoi.io/).
 
 - **[Neovim (0.13+)](https://neovim.io/)**: configuration located in `dot_config/nvim`
 - **[fish](https://fishshell.com/)**: shell configuration located in `dot_config/fish`, works on macOS and Linux
+- [oh-my-posh](https://ohmyposh.dev/): prompt theme located in `dot_config/oh-my-posh`, loaded by fish when installed
 - [editorconfig](https://editorconfig.org/): shared formatting rules, located in `dot_editorconfig`
 - [kasetto](https://github.com/pivoshenko/kasetto): AI agent skills, MCP servers and instructions, located in `dot_config/kasetto`. `chezmoi apply` runs `kasetto sync` when the configuration changes
 
