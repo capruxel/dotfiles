@@ -1,0 +1,177 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json
+
+transient_prompt:
+  foreground: darkGray
+  background: transparent
+  template: "{{ if ne .Code 0 }}<red>></>{{ else }}>{{ end }} "
+
+upgrade:
+  source: cdn
+  interval: 168h
+  auto: false
+  notice: false
+
+pwd: osc7
+streaming: 300
+
+blocks:
+  - type: prompt
+    alignment: left
+    segments:
+      - type: status
+        style: plain
+        foreground: default
+        foreground_templates:
+          - "{{ if .Error }}red{{ end }}"
+        template: "<darkGray>[</>{{ if .Env.ZMX_SESSION }} <magenta>{{ .Env.ZMX_SESSION }}</>{{ else }}{{ end }}<darkGray>]</>"
+        options:
+          always_enabled: true
+
+      - type: session
+        alias: Session
+        style: plain
+        foreground: green
+        template: " {{ .UserName }}{{ if .SSHSession }}@{{ .HostName }}{{ end }}"
+
+      - type: git
+        alias: Git
+        style: plain
+        foreground: default
+        template: >-
+          <cyan> git:({{ .HEAD }})</>
+          {{- if .BranchStatus }} <darkGray>{{ .BranchStatus }}</>{{ end }}
+          {{- if .Staging.Changed }} <green> {{ .Staging.String }}</>{{ end }}
+          {{- if .Working.Changed }} <yellow> {{ .Working.String }}</>{{ end }}
+          {{- if gt .StashCount 0 }} <darkGray> {{ .StashCount }}</>{{ end }}
+        options:
+          branch_icon: ""
+          branch_template: "{{ trunc .Branch }}"
+          mapped_branches:
+            feat/*: "f/"
+            fix/*: "x/"
+
+  - type: prompt
+    alignment: left
+    force: false
+    leading_diamond: " <darkGray>via</>"
+    segments:
+      - type: python
+        style: diamond
+        foreground: default
+        template: >-
+          <yellow>  </>{{ .Major }}.{{ .Minor }}{{ if .Venv }}({{ .Venv }}){{ end }}
+        options:
+          display_mode: context
+          extensions: ["pyproject.toml"]
+          tooling: ["uv", "python", "python3"]
+          folders: [".venv", "venv"]
+          folder_name_fallback: true
+
+      - type: lua
+        style: diamond
+        foreground: default
+        template: >-
+          <blue>  </>{{ .Full }}
+        options:
+          display_mode: context
+
+      - type: node
+        style: diamond
+        foreground: default
+        template: >-
+          {{ if .PackageManagerIcon }} <green>{{ .PackageManagerIcon }} </> {{ else }} <green></> {{ end }}{{ .Full }}
+        options:
+          fetch_package_manager: true
+          display_mode: context
+
+      - type: swift
+        style: diamond
+        foreground: default
+        template: >-
+          <red>  </>{{ .Full }}
+        options:
+          display_mode: context
+
+      - type: go
+        style: diamond
+        foreground: default
+        template: >-
+          <cyan>  </>{{ .Full }}
+        options:
+          display_mode: context
+
+      - type: rust
+        style: diamond
+        foreground: default
+        template: >-
+          <yellow>  </>{{ .Full }}
+        options:
+          display_mode: context
+
+      - type: flutter
+        style: diamond
+        template: >-
+          <blue>  </>{{ .Full }}
+
+      - type: dart
+        style: diamond
+        template: >-
+          <cyan>  </>{{ .Full }}
+
+      - type: docker
+        style: diamond
+        foreground: blue
+        template: "  "
+        options:
+          display_mode: files
+
+  - type: prompt
+    alignment: left
+    overflow: hide
+    segments:
+      - type: executiontime
+        style: plain
+        foreground: darkGray
+        options:
+          threshold: 500
+          style: austin
+      - type: project
+        style: plain
+        foreground: magenta
+
+  - type: prompt
+    alignment: left
+    newline: true
+    segments:
+      - type: os
+        style: plain
+        foreground: darkGray
+        template: "{{.Icon}} "
+
+      - type: path
+        style: plain
+        template: "{{ .Path }}{{ if not .Writable }} 󰌾 {{ end }}"
+        foreground: default
+        options:
+          style: powerlevel
+          max_width: 20
+          folder_separator_template: <darkGray>/</>
+          right_format: <default><b><i>%s<i><b></>
+          gitdir_format: <cyan>%s</>
+          mapped_locations:
+            ~/Documents: "󰈙 "
+            ~/Downloads: " "
+            ~/Music: "󰝚 "
+            ~/Pictures: " "
+            ~/nexus: "󰄛 "
+
+      - type: text
+        style: plain
+        template: ">"
+        foreground: default
+        foreground_templates:
+          - "{{ if ne .Code 0 }}red{{ end }}"
+
+version: 4
+async: true
+final_space: true
