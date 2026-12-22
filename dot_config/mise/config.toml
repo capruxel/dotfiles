@@ -1,0 +1,24 @@
+# Global tools, installed by `mise install` (chezmoi apply runs it on change)
+# Python stays with uv, Rust with rustup, GUI apps and libraries with Homebrew(on mac)
+
+[tools]
+# Runtimes
+node = "26"
+bun = "latest"
+pnpm = "latest"
+go = "latest"
+
+# Shell
+atuin = "latest"
+eza = "latest"
+fzf = "latest"
+oh-my-posh = "latest"
+zoxide = "latest"
+
+# CLI
+bat = "latest"
+delta = "latest"
+fd = "latest"
+gh = "latest"
+just = "latest"
+ripgrep = "latest"

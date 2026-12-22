@@ -1,0 +1,13 @@
+#!/bin/sh
+# mise config hash: {{ include "dot_config/mise/config.toml" | sha256sum }}
+# "00-" runs this before the scripts that may use the installed tools
+set -eu
+PATH="$HOME/.local/bin:$PATH"
+
+if ! command -v mise >/dev/null 2>&1; then
+  echo "mise not found, skipping tool install" >&2
+  exit 0
+fi
+
+cd "$HOME"
+mise install
