@@ -36,8 +36,9 @@ end
 test -x /opt/homebrew/bin/brew; and /opt/homebrew/bin/brew shellenv fish | source
 {{- end }}
 
-# PATH
+# PATH (mise shims go first; 10-integrations activates mise in interactive shells)
 fish_add_path -gm \
+    "$XDG_DATA_HOME/mise/shims" \
     "$HOME/.local/bin" \
     "$HOME/bin" \
     "$CARGO_HOME/bin" \

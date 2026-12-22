@@ -8,9 +8,13 @@ bun = "latest"
 pnpm = "latest"
 go = "latest"
 
+# Editor (config needs >= 0.13; bump the minor version by hand)
+neovim = "0.13"
+
 # Shell
 atuin = "latest"
 eza = "latest"
+fastfetch = "latest"
 fzf = "latest"
 oh-my-posh = "latest"
 zoxide = "latest"

@@ -1,8 +1,4 @@
-# Non-interactive shells (scripts, editors) only need mise shims
-if not status is-interactive
-    command -q mise; and mise activate fish --shims | source
-    return
-end
+status is-interactive; or return
 
 # mise goes first: tools below may be installed by it
 command -q mise; and mise activate fish | source
